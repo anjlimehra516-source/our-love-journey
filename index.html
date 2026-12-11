@@ -213,11 +213,11 @@
 <audio id="bg-music" loop></audio>
 <script>
   const pages = [
-    { title: "1. Jahan Se Sab Shuru Hua", photo: "IMG_20261030_133726.jpg", song: "song1.mp3", caption: "Pehli mulaqat aur wo pehli nazar... Tab pata nahi tha ki tum meri poori duniya ban jaogi. ❤️" },
-    { title: "2. Pehli Baatein & Muskurahat", photo: "IMG_20261030_134611.jpg", song: "song2.mp3", caption: "Ghanton baatein karna aur har chhoti baat par hasna, wo din aaj bhi dil ke sabse kareeb hain." },
-    { title: "3. Wo Pehli Date", photo: "IMG_20261030_135023.jpg", song: "song3.mp3", caption: "Thodi si ghabrahat aur bahut saara pyar-tumhare saath bitaya wo waqt meri best memory hai." },
+    { title: "1. Jahan Se Sab Shuru Hua", photo: "IMG_20261030_133726.jpg", song: "Khayaal Mitraz (320K).mp3", caption: "Pehli mulaqat aur wo pehli nazar... Tab pata nahi tha ki tum meri poori duniya ban jaogi. ❤️" },
+    { title: "2. Pehli Baatein & Muskurahat", photo: "IMG_20261030_134611.jpg", song: "Mehboob Mitraz (320K).mp3", caption: "Ghanton baatein karna aur har chhoti baat par hasna, wo din aaj bhi dil ke sabse kareeb hain." },
+    { title: "3. Wo Pehli Date", photo: "IMG_20261030_135023.jpg", song: "Tera Chehra Mitraz (320K).mp3", caption: "Thodi si ghabrahat aur bahut saara pyar—tumhare saath bitaya wo waqt meri best memory hai." },
     { title: "4. Jab Ehsaas Hua", photo: "photo4.jpg", song: "song4.mp3", caption: "Har pal sirf tumhara khayal rehna... Us din samajh aaya ki asli pyar kya hota hai." },
-    { title: "5. Hamari Masti & Pagalpan", photo: "photo5.jpg", song: "song5.mp3", caption: "Tumhari har nadani aur hamari be-wajah ki masti-zindagi tumhare saath kitni haseen lagti hai." },
+    { title: "5. Hamari Masti & Pagalpan", photo: "photo5.jpg", song: "song5.mp3", caption: "Tumhari har nadani aur hamari be-wajah ki masti—zindagi tumhare saath kitni haseen lagti hai." },
     { title: "6. Mushkilon Mein Saath", photo: "photo6.jpg", song: "song6.mp3", caption: "Har utaar-chadhav mein tumne mera haath thame rakha. Tum meri taqat ho." },
     { title: "7. Special Lamhe", photo: "photo7.jpg", song: "song7.mp3", caption: "Kuch tasveerein sirf photo nahi hotin, unmein hamari poori jaan basti hai." },
     { title: "8. Tumhari Ek Jhalak", photo: "photo8.jpg", song: "song8.mp3", caption: "Chahe din kitna bhi bura kyun na ho, tumhari ek smile sab kuch theek kar deti hai." },
@@ -243,7 +243,7 @@
     document.getElementById("photo").src = data.photo;
     document.getElementById("caption").innerText = data.caption;
     document.getElementById("song-label").innerText = `Playing Song ${index + 1} ♪`;
-    audio.src = data.song;
+    audio.src = encodeURI(data.song);
     audio.play().catch(e => console.log("Audio play waiting for interaction"));
     document.getElementById("prev-btn").disabled = (index === 0);
     document.getElementById("next-btn").innerText = (index === pages.length - 1) ? "Replay ↺" : "Next →";
